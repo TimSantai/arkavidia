@@ -1,43 +1,31 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router"
-import { AppShell } from "@/components/layout/AppShell"
 import { ThemeProvider } from "@/components/theme/ThemeProvider"
-import { LoginPage } from "@/features/auth/LoginPage"
-import { TeamsPage } from "@/features/auth/TeamsPage"
-import { ExplainBackPage } from "@/features/explain-back/ExplainBackPage"
-import { LandingPage } from "@/features/landing/LandingPage"
-import { PersonalAgentPage } from "@/features/personal-agent/PersonalAgentPage"
-import { ProjectBrainPage } from "@/features/project-brain/ProjectBrainPage"
-import { TeamChatPage } from "@/features/team-chat/TeamChatPage"
-import { TeamHomePage } from "@/features/team-home/TeamHomePage"
-import { TutoredBriefingPage } from "@/features/tutored-briefing/TutoredBriefingPage"
-import { UnderstandingMapPage } from "@/features/understanding-map/UnderstandingMapPage"
+import { SimpleAppShell } from "@/features/simple-prototype/components/SimpleAppShell"
+import { CatatanPribadiPage } from "@/features/simple-prototype/pages/CatatanPribadiPage"
+import { CekPemahamanPage } from "@/features/simple-prototype/pages/CekPemahamanPage"
+import { KeputusanTimPage } from "@/features/simple-prototype/pages/KeputusanTimPage"
+import { ObrolanTimPage } from "@/features/simple-prototype/pages/ObrolanTimPage"
+import { PemahamanTimPage } from "@/features/simple-prototype/pages/PemahamanTimPage"
+import { PrototypeProvider } from "@/features/simple-prototype/prototypeStore"
 
 export default function App() {
   return (
     <ThemeProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/teams" element={<TeamsPage />} />
-
-          <Route path="/teams/:teamId" element={<AppShell />}>
-            <Route index element={<Navigate to="chat" replace />} />
-            <Route path="home" element={<TeamHomePage />} />
-            {/* Track A — Collaboration, Chat & Memory Layer */}
-            <Route path="chat" element={<TeamChatPage />} />
-            <Route path="private" element={<PersonalAgentPage />} />
-            <Route path="brain" element={<ProjectBrainPage />} />
-
-            {/* Track B — Understanding, Evaluation & Onboarding Layer */}
-            <Route path="understanding" element={<UnderstandingMapPage />} />
-            <Route path="check" element={<ExplainBackPage />} />
-            <Route path="briefing" element={<TutoredBriefingPage />} />
-          </Route>
-
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </BrowserRouter>
+      <PrototypeProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route element={<SimpleAppShell />}>
+              <Route path="/" element={<Navigate to="/chat" replace />} />
+              <Route path="/chat" element={<ObrolanTimPage />} />
+              <Route path="/decisions" element={<KeputusanTimPage />} />
+              <Route path="/understanding" element={<PemahamanTimPage />} />
+              <Route path="/check" element={<CekPemahamanPage />} />
+              <Route path="/private" element={<CatatanPribadiPage />} />
+              <Route path="*" element={<Navigate to="/chat" replace />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </PrototypeProvider>
     </ThemeProvider>
   )
 }
